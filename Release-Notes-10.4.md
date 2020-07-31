@@ -26,8 +26,8 @@
 
 
 - [Java.Interop GitHub PR 625](https://github.com/xamarin/java.interop/pull/625):
-  Warnings similar to _warning CS0109: The member 'Class1.class_ref' does not
-  hide an accessible member. The new keyword is not required._ could appear
+  Warnings similar to `warning CS0109: The member 'Class1.class_ref' does not
+  hide an accessible member. The new keyword is not required.` could appear
   during bindings projects builds because the `new` keyword was added
   automatically to `class_ref` fields of generated bindings types in some cases
   where it wasn't needed.
