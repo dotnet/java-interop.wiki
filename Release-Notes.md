@@ -17,7 +17,7 @@ In order to be automatically added to release notes, a pull request must be:
 
 - Merged
 - Contain the `release-notes` label
-- Be assigned to an open milestone
+- Assigned to an open milestone
 
 Pull requests meeting this criteria will be automatically added to the draft release
 notes in the `Issues fixed` section with a default entry based on the PR title:
