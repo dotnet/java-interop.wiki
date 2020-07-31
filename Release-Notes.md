@@ -58,6 +58,8 @@ Fixed an issue where Kotlin internal interfaces were being ignored, causing any
 public classes that implemented them to not be bound.
 ```
 
+(The GitHub link will be added automatically.)
+
 #### Customizing the minor and major headers
 
 By default notes go into the categories `Issues fixed` -> `Binding projects`.
