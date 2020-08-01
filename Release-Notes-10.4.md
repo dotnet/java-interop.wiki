@@ -33,7 +33,7 @@
   where it wasn't needed.
 
 
-- [GitHub Java.Interop PR 611](https://github.com/xamarin/java.interop/pull/611):
+- [Java.Interop GitHub PR 611](https://github.com/xamarin/java.interop/pull/611):
   Building a binding project that had a reference to another binding project
   would do a bit of redundant work for assemblies referenced by both projects.
 

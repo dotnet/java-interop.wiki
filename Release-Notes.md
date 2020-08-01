@@ -8,7 +8,7 @@ Final release notes are provided when Java.Interop is released with
 
 <!-- Begin: Release Notes Links -->
 - [10.4](Release-Notes-10.4)
-- [10.5](Release-Notes-10.5)
+- [11.0](Release-Notes-11.0)
 <!-- End: Release Notes Links -->
 
 ### Release Notes Generation
