@@ -1,2 +1,9 @@
 ## Draft Release Notes for 11.1
 
+### Issues fixed
+
+#### Bindings projects
+
+- [Java.Interop GitHub PR 701](https://github.com/xamarin/java.interop/pull/701): [generator] Add 'managedOverride' metadata to allow user to force 'override'/'virtual'.
+- [Java.Interop GitHub PR 698](https://github.com/xamarin/java.interop/pull/698): [generator] Emit [EditorBrowsable(false)] and [DebuggerBrowsable(false)] for JLO machinery.
+
