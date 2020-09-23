@@ -4,6 +4,7 @@
 
 #### Bindings projects
 
+- [Java.Interop GitHub PR 715](https://github.com/xamarin/java.interop/pull/715): [generator] Provide line/col numbers for api.xml warnings.
 - [Java.Interop GitHub PR 701](https://github.com/xamarin/java.interop/pull/701): [generator] Add 'managedOverride' metadata to allow user to force 'override'/'virtual'.
 - [Java.Interop GitHub PR 698](https://github.com/xamarin/java.interop/pull/698): [generator] Emit [EditorBrowsable(false)] and [DebuggerBrowsable(false)] for JLO machinery.
 
