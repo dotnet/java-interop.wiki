@@ -4,6 +4,7 @@
 
 #### Bindings projects
 
+- [Java.Interop GitHub PR 745](https://github.com/xamarin/java.interop/pull/745): [jcw-gen] Do not register static methods on an interface.
 - [Java.Interop GitHub PR 729](https://github.com/xamarin/java.interop/pull/729): [generator] Fix invalid parsing of complex generic types.
 - [Java.Interop GitHub PR 726](https://github.com/xamarin/java.interop/pull/726): [generator] Prevent generating duplicate EventArgs classes.
 - [Java.Interop GitHub PR 715](https://github.com/xamarin/java.interop/pull/715): [generator] Provide line/col numbers for api.xml warnings.
