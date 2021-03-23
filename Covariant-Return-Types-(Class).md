@@ -16,7 +16,7 @@ public class Dog : Animal
 }
 ```
 
-The `Dog.get ()` method implements the abstract `Animal.get ()` as required by the `abstract` `Animal` class, however it changes the return type from `Animal` to `Dog`.  Changing the return type to a more specific type (`Dog` inherits `Animal`) is called a covariant return type.  This is allowed in Java, however it is historically not allowed in C#. (Xamarin in .NET6 will support C# 9, which supports many cases of covariant return types.)
+The `Dog.get ()` method implements the abstract `Animal.get ()` as required by the `abstract` `Animal` class, however it changes the return type from `Animal` to `Dog`.  Changing the return type to a more specific type (`Dog` inherits `Animal`) is called a covariant return type.  This is allowed in Java, however it is historically not allowed in C#. (Xamarin in .NET6 will support C# 9, which supports many -but not all- cases of covariant return types.)
 
 This scenario is overriding an `abstract` class method.  A similar scenario is implementing an interface: [Covariant Return Types (Interface)](https://github.com/xamarin/java.interop/wiki/Covariant-Return-Types-(Interface)).
 
