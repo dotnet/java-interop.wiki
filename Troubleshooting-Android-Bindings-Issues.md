@@ -7,4 +7,4 @@ This guide intends to be an updated version of https://gist.github.com/JonDougla
 
 ## Common Binding Issues:
 - [Covariant Return Types - Class](https://github.com/xamarin/java.interop/wiki/Covariant-Return-Types-(Class)) - These generally manifest as a `CS0534` compilation error.
-- [Covariant Return Types - Interface](https://github.com/xamarin/java.interop/wiki/Covariant-Return-Types-(Interface)) - These generally manifest as a `CS0535` compilation error.
+- [Covariant Return Types - Interface](https://github.com/xamarin/java.interop/wiki/Covariant-Return-Types-(Interface)) - These generally manifest as a `CS0738` compilation error.
