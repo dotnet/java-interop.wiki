@@ -38,7 +38,7 @@ That is, looking at the generated code, you can see that the `Clone` method was 
 
 Compiling causes a C# error:
 ```
-Error CS0535 'MyObject' does not implement interface member 'Java.Lang.ICloneable.Clone()'
+Error CS0738 'MyObject' does not implement interface member 'Java.Lang.ICloneable.Clone()'. 'MyObject.Clone()' cannot implement 'Java.Lang.ICloneable.Clone()' because it does not have the matching return type of 'Java.Lang.Object'.
 ```
 
 In order to fix this, we need to instruct the Java-to-C# code generator to use `Java.Lang.Object` as a return type instead of `My.Package.MyObject`.  This can be done with the `managedReturn` type of `metadata`, which changes the "managed" (C#) method "return" type.  Using the XPath specified in the generated method above, the `metadata` would look like this:
