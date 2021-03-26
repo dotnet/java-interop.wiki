@@ -8,3 +8,4 @@ This guide intends to be an updated version of https://gist.github.com/JonDougla
 ## Common Binding Issues:
 - [Covariant Return Types - Class](https://github.com/xamarin/java.interop/wiki/Covariant-Return-Types-(Class)) - These generally manifest as a `CS0534` compilation error.
 - [Covariant Return Types - Interface](https://github.com/xamarin/java.interop/wiki/Covariant-Return-Types-(Interface)) - These generally manifest as a `CS0738` compilation error.
+- [Duplicate EventArgs Classes](https://github.com/xamarin/java.interop/wiki/Duplicate-EventArgs-Classes) - These generally manifest as `CS0111` or `CS0112` compilation errors referencing `EventArgs`.
