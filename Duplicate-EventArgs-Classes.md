@@ -1,6 +1,6 @@
-When the bindings process sees something in the Java API that looks like an "event", it creates a C# `event` and a related `EventArgs` class so that it feels more like .NET API for users.  
+When the bindings process sees something in the Java API that looks like an "event", it creates a C# `event` and a related `EventArgs` class so that it feels more familiar for .NET users.  
 
-MFor example:
+For example:
 
 ```
 public interface MyInterface
@@ -51,7 +51,14 @@ public interface AnotherInterface
 }
 ```
 
-In this case, the default generated name of `ErrorEventArgs` creates duplicate classes.  In order to fix this, we can use metadata to specify what we want the `EventArgs` class to be named, so we can choose names that will not conflict.  This is accomplished with the `argsType` attribute:
+In this case, the default generated name of `ErrorEventArgs` creates duplicate classes, resulting in compilation errors like:
+
+```
+Error CS0111: Type 'EventErrorArgs' already defines a member called 'ErrorEventArgs' with the same parameter types
+Error CS0102: The type 'EventErrorArgs' already contains a definition for 'errorCode'
+```
+
+In order to fix this, we can use metadata to specify what we want the `EventArgs` class to be named, so we can choose names that will not conflict.  This is accomplished with the `argsType` attribute:
 
 ```
 <attr path='/api/package[@name='my.package']/interface[@name='MyInterface']/method[@name='onError']' name='argsType`>MyInterfaceErrorEventArgs</attr>
