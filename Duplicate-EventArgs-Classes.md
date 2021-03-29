@@ -61,8 +61,8 @@ Error CS0102: The type 'EventErrorArgs' already contains a definition for 'error
 In order to fix this, we can use metadata to specify what we want the `EventArgs` class to be named, so we can choose names that will not conflict.  This is accomplished with the `argsType` attribute:
 
 ```
-<attr path='/api/package[@name='my.package']/interface[@name='MyInterface']/method[@name='onError']' name='argsType`>MyInterfaceErrorEventArgs</attr>
-<attr path='/api/package[@name='my.package']/interface[@name='AnotherInterface']/method[@name='onError']' name='argsType`>AnotherInterfaceErrorEventArgs</attr>
+<attr path="/api/package[@name='my.package']/interface[@name='MyInterface']/method[@name='onError']" name="argsType">MyInterfaceErrorEventArgs</attr>
+<attr path="/api/package[@name='my.package']/interface[@name='AnotherInterface']/method[@name='onError']" name="argsType">AnotherInterfaceErrorEventArgs</attr>
 ```
 
 Now `MyInterface.OnError` will generate a `MyInterfaceErrorEventArgs` class and `AnotherInterface.OnError` will generate an `AnotherInterfaceErrorEventArgs` class, and there will no longer be duplicate `EventArgs` classes.
