@@ -8,6 +8,7 @@ This guide intends to be an updated version of https://gist.github.com/JonDougla
 ## Getting Started
 - [Helpful Tools](https://github.com/xamarin/java.interop/wiki/Helpful-Tools) - Some helpful tools for investigating. **\*\*DIAGNOSTIC MSBUILD LOG IS A MUST\*\***
 - [Understanding the Binding Pipeline](https://github.com/xamarin/java.interop/wiki/Understanding-the-Binding-Pipeline) - Understanding the various steps performed in the binding process can help determine where issues are occurring and how to fix them.
+- [Metadata Cheat Sheet](https://github.com/xamarin/java.interop/wiki/Metadata-Cheat-Sheet) - Quick reference for commonly used `metadata` constructs.
 
 ## Common Binding Issues:
 - [Covariant Return Types - Class](https://github.com/xamarin/java.interop/wiki/Covariant-Return-Types-(Class)) - These generally manifest as a `CS0534` compilation error.
