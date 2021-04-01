@@ -1,10 +1,10 @@
 In order to troubleshoot issues with binding a specific library, it can be helpful to understand the bindings pipeline, and how to verify results at each step in order to narrow down the cause of an issue.
 
 There are 4 main stages in the bindings pipeline:
-- [Extracting the Java API from a `.jar`/`.aar` ](#extracting-the-java-api-from-a-jaraar-class-parse) (`"class-parse"`)
-- Resolving the Java types in the API (`"ApiXmlAdjuster"`)
-- Applying metadata (`"Fixups"`)
-- Generating C# code (`"generator"`)
+- [Extracting the Java API from a `.jar`/`.aar`](#extracting-the-java-api-from-a-jaraar-class-parse) (`"class-parse"`)
+- [Resolving the Java types in the API](#resolving-the-java-types-in-the-api-apixmladjuster) (`"ApiXmlAdjuster"`)
+- [Applying metadata](#applying-metadata-metadatafixups) (`"Fixups"`)
+- [Generating C# code](#generating-c-code-generator) (`"generator"`)
 
 ## Extracting the Java API from a `.jar`/`.aar` (`"class-parse"`)
 
