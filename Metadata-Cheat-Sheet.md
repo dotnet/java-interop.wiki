@@ -5,7 +5,7 @@ Quick reference for commonly used `metadata` constructs.
 * `/interface` **EX:** `/interface[@name='AuthListener']`
 * `/class` **EX:** `/class[@name='MapView']`
 * `/method` **EX:** `/method[@name='setTileSource']`
-* `/method(with parameters)` **EX:** `/method[@name=``onCreate``and count(parameter)=2 and parameter[1][@type='com.my.CustomActivity'] and parameter[2][@type='android.os.Bundle']]"`
+* `/method(with parameters)` **EX:** `/method[@name='onCreate'and count(parameter)=2 and parameter[1][@type='com.my.CustomActivity'] and parameter[2][@type='android.os.Bundle']]"`
 * `/parameter` **EX:** `/parameter[@name='p0']` 
 * `/parameter(with type)` **EX:** `parameter[1][@type='com.my.CustomActivity']`
 
