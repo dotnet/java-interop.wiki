@@ -6,7 +6,7 @@
 This guide intends to be an updated version of https://gist.github.com/JonDouglas/dda6d8ace7d071b0e8cb, however this is in its early stages, and there is a lot of good information available on that link.
 
 ## Getting Started
-- [Helpful Tools](https://github.com/xamarin/java.interop/wiki/Helpful-Tools) - Some helpful tools to investigating. **\*\*DIAGNOSTIC MSBUILD LOG IS A MUST\*\***
+- [Helpful Tools](https://github.com/xamarin/java.interop/wiki/Helpful-Tools) - Some helpful tools for investigating. **\*\*DIAGNOSTIC MSBUILD LOG IS A MUST\*\***
 - [Understanding the Binding Pipeline](https://github.com/xamarin/java.interop/wiki/Understanding-the-Binding-Pipeline) - Understanding the various steps performed in the binding process can help determine where issues are occurring and how to fix them.
 
 ## Common Binding Issues:
