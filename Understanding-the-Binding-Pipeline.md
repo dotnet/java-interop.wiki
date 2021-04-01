@@ -49,7 +49,7 @@ Kotlin: Renaming parameter Com.Example.MyClass - GetByName - p0 -> name
 
 ## Resolving the Java types in the API (`"ApiXmlAdjuster"`)
 
-The next step takes the `api.xml.class-parse` created in the previous step, attempts to resolve all Java types mentioned in the API, removes types that rely on other types it cannot resolve, and outputs the result as another XML file called `api.xml`.
+The next step takes the `api.xml.class-parse` created in the previous step, attempts to resolve all Java types mentioned in the API, removes types that rely on other types it cannot resolve, and outputs the result as another XML file called `api.xml` in the `/obj/$(Configuration)/$(TargetFramework)` directory.
 
 For example, imagine the following method was found in the previous step:
 ```
@@ -57,8 +57,8 @@ For example, imagine the following method was found in the previous step:
   abstract="true"
   deprecated="not deprecated"
   final="false"
-  name="getActivityByName"
-  return="android.app.Activity"
+  name="getFragmentActivityByName"
+  return="androidx.fragment.app.FragmentActivity"
   static="false"
   visibility="public">
     <parameter
@@ -67,7 +67,62 @@ For example, imagine the following method was found in the previous step:
 </method>
 ```
 
-We need to ensure that we can find the definition for all Java types this method requires:
+We need to ensure that we can find the definitions for all Java types this method requires:
 - Parameter with type `java.lang.String`
-- Return type `android.app.Activity`
+- Return type `androidx.fragment.app.FragmentActivity`
 
+The type `androidx.fragment.app.FragmentActivity` exists in AndroidX's `androidx.fragment.app` library, which is not referenced by default in a Bindings project.  Thus if you try to compile, this method will be removed with the message:
+
+```
+Error while processing type 'com.example.MyClass': Type 'androidx.fragment.app.FragmentActivity' was not found.
+```
+
+If you look in this step's output: `api.xml`, you will see the method is no longer included.
+
+## Applying metadata (`"Fixups"`)
+
+There are many scenarios where the process does not have enough data to correctly bind the Java code, or there are bugs in the process that need to be worked around, or the user may want the resulting C# API to look different from the default.  For this, we have a step called "metadata" or "fixups" that allow changes to be made to the binding process.
+
+This takes the form of `metadata.xml`, which contains XML elements that define how to transform the `api.xml` file.  That is, this step merely transforms the `api.xml` file into a different XML file.  This transformed XML file is in the `/obj/$(Configuration)/$(TargetFramework)` directory called `api.xml.fixed`.
+
+For example, let's go back to our previous method example. The full XML tree looks like this:
+
+```
+<api>
+  <package name="com.example">
+    <class name="MyClass" visibility="public">
+      <method name="getFragmentActivityByName" return="androidx.fragment.app.FragmentActivity" visibility="public">
+        <parameter name="name" type="java.lang.String" />
+      </method>
+    </class>
+  </package>
+</api>
+```
+
+Suppose we did not want to this method to be public, instead we want it to be private. To do this we would want to change the `visibility="public"` attribute of the `<method>` to be `private`. This could be done with the following metadata:
+
+```
+<attr path="/api/package[@name='com.example']/class[@name='MyClass']/method[@name='getFragmentActivityByName']" name="visibility">private</attr>
+```
+
+A guide to constructing metadata is available [here](https://docs.microsoft.com/en-us/xamarin/android/platform/binding-java-library/customizing-bindings/java-bindings-metadata).
+
+If we were to look at this step's output `api.xml.fixed`, we would now see:
+
+```
+<api>
+  <package name="com.example">
+    <class name="MyClass" visibility="public">
+      <method name="getFragmentActivityByName" return="androidx.fragment.app.FragmentActivity" visibility="private">
+        <parameter name="name" type="java.lang.String" />
+      </method>
+    </class>
+  </package>
+</api>
+```
+
+An example warning from this step:
+
+```
+Warning BG8A04 Metadata.xml element '<attr path="/api/package[@name='com.example']/class[@name='MyMispelledClass']/method[@name='getFragmentActivityByName']" name="visibility">private</attr>' matched no nodes.
+```
