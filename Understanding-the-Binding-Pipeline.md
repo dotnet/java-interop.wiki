@@ -79,7 +79,7 @@ Error while processing type 'com.example.MyClass': Type 'androidx.fragment.app.F
 
 If you look in this step's output: `api.xml`, you will see the method is no longer included.
 
-## Applying metadata (`"Fixups"`)
+## Applying metadata (`"metadata"`/`"Fixups"`)
 
 There are many scenarios where the process does not have enough data to correctly bind the Java code, or there are bugs in the process that need to be worked around, or the user may want the resulting C# API to look different from the default.  For this, we have a step called "metadata" or "fixups" that allow changes to be made to the binding process.
 
@@ -126,3 +126,9 @@ An example warning from this step:
 ```
 Warning BG8A04 Metadata.xml element '<attr path="/api/package[@name='com.example']/class[@name='MyMispelledClass']/method[@name='getFragmentActivityByName']" name="visibility">private</attr>' matched no nodes.
 ```
+
+## Generating C# code (`"generator"`)
+
+The final step of the binding pipeline is to output and compile C# code that represents the API defined in the `api.xml.fixed` file. This code is written to the `/obj/$(Configuration)/$(TargetFramework)/generated/src` directory.
+
+This code may fail to compile due to binding limitations or bugs, which will require writing `metadata` to fix. Some of those potential issues are outlined in the [Common Binding Issues](https://github.com/xamarin/java.interop/wiki/Troubleshooting-Android-Bindings-Issues#common-binding-issues) section.
