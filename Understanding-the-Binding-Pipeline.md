@@ -43,8 +43,8 @@ The output of this step is an XML file in the `/obj/$(Configuration)/$(TargetFra
 There isn't much interesting output in a diagnostic MSBuild log from this step.  However if you are binding a Kotlin library you will see messages describing the changes made due to the Kotlin annotations:
 
 ```
-Kotlin: Hiding internal class Com.Example.MyInternalClass
-Kotlin: Renaming parameter Com.Example.MyClass - GetByName - p0 -> name
+Kotlin: Hiding internal class com.example.MyInternalClass
+Kotlin: Renaming parameter com.example.MyClass - getByName - p0 -> name
 ```
 
 ## Resolving the Java types in the API (`"ApiXmlAdjuster"`)
