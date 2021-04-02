@@ -48,8 +48,49 @@ There are outputs created at various points in the binding pipeline that describ
 
 The examinable artifacts in order are:
 - The input `.jar`/`.aar`.
-- `/obj/$(Configuration)/$(TargetFramework)/api.xml-class-parse`
+- `/obj/$(Configuration)/$(TargetFramework)/api.xml.class-parse`
 - `/obj/$(Configuration)/$(TargetFramework)/api.xml`
 - `/obj/$(Configuration)/$(TargetFramework)/api.xml.fixed`
 - The C# output: `/obj/$(Configuration)/$(TargetFramework)/generated/src/*.cs`
 
+You will want to look at the `.xml` files to determine when the desired type/member is removed from the API. For example, if the API exists in `api.xml.class-parse` but not in `api.xml` then it is getting removed by the Java type resolution phase.
+
+## "class-parse"
+
+The first step is called "class-parse". This step is the culprit if:
+
+- `api.xml.class-parse` does not contain the desired API
+
+### Possible Issues
+
+- The API is not `public` in the Java library. This can be verified with the Java decompiler. If the API is not `public`, there isn't much of a way to work around the issue. The Java API needs to `public` in order for it to be callable.
+- The API is `internal` in Kotlin. Java does not have the concept of `internal`, but Kotlin does. If the Kotlin metadata tells us that the API is not intended to be used outside the package, we hide the API.
+  - Example diagnostic message: `Kotlin: Hiding internal class com.example.MyClass`
+  - Fix: Traditionally no fix is available other than modifying the Kotlin code. If the API in `internal` it is not supposed to be callable. However in the real world things aren't always perfect.  In 16.10, we [added a way](https://github.com/xamarin/java.interop/pull/793) to make `internal` Kotlin API bindable.
+
+## "ApiXmlAdjuster"
+
+The second step is called "ApiXmlAdjuster". This step is the culprit if:
+
+- `api.xml.class-parse` contains the desired API
+- `api.xml` does not contain the desired API
+
+### Possible Issues
+
+- This generally means the API requires a Java type that could not be found, so the API was omitted.
+  - Example diagnostic message: `Error while processing type 'com.example.MyClass': Type 'androidx.fragment.app.FragmentActivity' was not found.`
+  - Fix: You will need to ensure the Java type is available. 
+    - If the needed Java library has a NuGet binding, like [Xamarin.AndroidX.Fragment](https://www.nuget.org/packages/Xamarin.AndroidX.Fragment), add a NuGet reference to the needed library.
+    - If the library does not have a public binding, you may need to bind the library in its own project first, and then add a project reference to that project to get the needed types.
+    - If the library doesn't contain types that need to be bound themselves, the `.jar` be added as a `ReferenceJar` or `EmbeddedReferenceJar` to this project. 
+
+Note that there may be a chain of errors that result in the API you are interested in being omitted, and you may need to fix those root issues first.
+
+For example:
+```
+Error while processing type 'com.example.MyBaseFragmentActivity': Type 'androidx.fragment.app.FragmentActivity' was not found.
+Error while processing type 'com.example.MyBaseActivity': Type 'com.example.MyBaseFragmentActivity' was not found.
+Error while processing type 'com.example.MyActivityClass': Type 'com.example.MyBaseActivity' was not found.
+```
+
+In this scenario, `MyActivityClass` is missing because `MyBaseActivity` is missing, which is missing because `MyBaseFragmentActivity` is missing, which is missing because `FragmentActivity` is missing. Adding a reference to `Xamarin.AndroidX.Fragment` should fix the root issue, which should fix the entire chain.
