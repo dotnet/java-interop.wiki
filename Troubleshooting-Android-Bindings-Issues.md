@@ -3,8 +3,6 @@
 - [Customizing Bindings](https://docs.microsoft.com/en-us/xamarin/android/platform/binding-java-library/customizing-bindings)
 - [Troubleshooting Bindings](https://docs.microsoft.com/en-us/xamarin/android/platform/binding-java-library/troubleshooting-bindings)
 
-This guide intends to be an updated version of https://gist.github.com/JonDouglas/dda6d8ace7d071b0e8cb, however this is in its early stages, and there is a lot of good information available on that link.
-
 ## Getting Started
 - [Helpful Tools](https://github.com/xamarin/java.interop/wiki/Helpful-Tools) - Some helpful tools for investigating. **\*\*DIAGNOSTIC MSBUILD LOG IS A MUST\*\***
 - [Glossary](https://github.com/xamarin/java.interop/wiki/Glossary) - Some common terms used with binding projects.
