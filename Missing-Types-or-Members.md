@@ -94,3 +94,47 @@ Error while processing type 'com.example.MyActivityClass': Type 'com.example.MyB
 ```
 
 In this scenario, `MyActivityClass` is missing because `MyBaseActivity` is missing, which is missing because `MyBaseFragmentActivity` is missing, which is missing because `FragmentActivity` is missing. Adding a reference to `Xamarin.AndroidX.Fragment` should fix the root issue, which should fix the entire chain.
+
+## "metadata" / "Fixups"
+
+The third step is called "metadata" or "fixups". This step is the culprit if:
+
+- `api.xml` contains the desired API
+- `api.xml.fixed` does not contain the desired API
+
+### Possible Issues
+
+This steps is simply applying the `metadata.xml` transforms that you have defined. There shouldn't be any API that this step removes automatically. 
+
+If API is removed by this step, it is because you have used `<remove-node>` in metadata, like:
+
+```
+<remove-node path="/api/package[@name='com.example']/class[@name='MyClass']" />
+```
+
+If this was not intended, remove the unintended `<remove-node>` element.
+
+## "generator"
+
+The final step is called "generator". This step is the culprit if:
+
+- `api.xml.fixed` contains the desired API
+- The C# output (`/obj/$(Configuration)/$(TargetFramework)/generated/src/*.cs`) does not contain the desired API
+
+### Possible Issues
+
+This step can have many possible causes, so finding the message in the Diagnostic MSBuild log is generally very important. Most issues from this step are actually surfaced as build warnings, making them easier to find.
+
+An example:
+
+```
+Warning BG8401 Skipping 'com.example.MyClass.Builder' due to a duplicate nested type name. (Java type: 'com.example.MyClass.Builder')
+```
+
+In this example, there may be a conflict between a field named `BUILDER` (which will be transformed to Pascal case `Builder`) and a nested type named `Builder`. Because both cannot exist in the same type, one will be omitted.  This could be fixed by renaming the field to be `BuilderField`:
+
+```
+<attr path="/api/package[@name='com.example']/class[@name='MyClass']/field[@name='BUILDER']" name="managedName">BuilderField</attr>
+```
+
+Some of these cases are outlined in detail in the [Common Binding Issues](https://github.com/xamarin/java.interop/wiki/Troubleshooting-Android-Bindings-Issues#common-binding-issues) guide.
