@@ -13,4 +13,5 @@
 - [Missing Types or Members](https://github.com/xamarin/java.interop/wiki/Missing-Types-or-Members) - Expected Java types or members are missing from the managed bindings.
 - [Covariant Return Types - Class](https://github.com/xamarin/java.interop/wiki/Covariant-Return-Types-(Class)) - These generally manifest as a `CS0534` compilation error.
 - [Covariant Return Types - Interface](https://github.com/xamarin/java.interop/wiki/Covariant-Return-Types-(Interface)) - These generally manifest as a `CS0738` compilation error.
+- [Duplicate Events](https://github.com/xamarin/java.interop/wiki/Duplicate-Events) - These generally manifest as a `CS0102` compilation error where the referenced member is a C# `event`.
 - [Duplicate EventArgs Classes](https://github.com/xamarin/java.interop/wiki/Duplicate-EventArgs-Classes) - These generally manifest as `CS0111` or `CS0112` compilation errors referencing `EventArgs`.
