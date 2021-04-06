@@ -14,9 +14,9 @@ Generates:
 ```
 public class MyClass
 {
-    public unsafe void AddOnPropertyChangeListener (Com.Example.IOnPropertyChangeListener p0) { ... }
+    public unsafe void AddOnPropertyChangeListener (IOnPropertyChangeListener p0) { ... }
 
-    public event EventHandler<Com.Example.PropertyChangeEventArgs> PropertyChange;
+    public event EventHandler<PropertyChangeEventArgs> PropertyChange;
 }
 ```
 
