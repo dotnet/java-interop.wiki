@@ -24,7 +24,7 @@ The bindings process recognizes this pattern for:
 - addXXXListener
 - setXXXListener
 
-Normally this is fine, however sometimes /***both/*** of these methods exist in the same class for the same listener, which causes duplicate events to get generated:
+Normally this is fine, however sometimes \***both\*** of these methods exist in the same class for the same listener, which causes duplicate events to get generated:
 
 ```
 public class MyClass
@@ -32,18 +32,18 @@ public class MyClass
     public unsafe void AddOnPropertyChangeListener (IOnPropertyChangeListener listener) { ... }
     public unsafe void SetOnPropertyChangeListener (IOnPropertyChangeListener listener) { ... }
 
-    public event EventHandler<Com.Example.PropertyChangeEventArgs> PropertyChange;
-    public event EventHandler<Com.Example.PropertyChangeEventArgs> PropertyChange;
+    public event EventHandler<PropertyChangeEventArgs> PropertyChange;
+    public event EventHandler<PropertyChangeEventArgs> PropertyChange;
 }
 ```
 
 This results in compilation errors like:
 
 ```
-Error CS0102 The type 'MyClass' already contains a definition for 'PropertyChange'
+Error CS0102: The type 'MyClass' already contains a definition for 'PropertyChange'
 ```
 
-In order to fix this, we can use metadata on either method to specify that an event should not be generated for it, thus removing the duplicate.  This is accomplished by specifying an empty name for the `eventName` attribute:
+In order to fix this, we can use metadata on either method to specify that an event should not be generated for it, thus removing the duplicate.  This is accomplished by specifying an empty value for the `eventName` attribute:
 
 ```
 <attr path="/api/package[@name='com.example']/class[@name='MyClass']/method[@name='setOnPropertyChangeListener']" name="eventName"></attr>
@@ -61,4 +61,4 @@ public class MyClass
 }
 ```
 
-Note: The `eventName` attribute can also be used to specify a different name for the event if you want.
+Note: The `eventName` attribute can also be used to specify a different name for the event if desired.
