@@ -20,6 +20,36 @@ Quick reference for commonly used `metadata` constructs.
 * `name="sender"` - Changes which parameter of a method should be the sender parameter when it's mapped to an event **EX:** `true` / `false`
 * `name="eventName"` - Changes the event name **EX:** `MyEventName`
 
+#### Multiple Matches
+
+It is important to note that if an XPath `path` matches multiple elements, the action is performed on **\*every\*** matching element. This can be very powerful when you want to affect multiple elements, like removing all classes that end with `Builder`:
+
+```
+<remove-node path="/api/package[@name='com.example']/class[ends-with(@name, 'Builder')]" />
+```
+
+However this can cause an issue if you only want to affect one element, like removing a single overload of a method named `doSomething`:
+
+```
+<remove-node path="/api/package[@name='com.example']/class[@name='MyClass']/method[@name='doSomething']" />
+```
+
+This will remove both of these methods:
+```
+public void doSomething () { ... }
+public void doSomething (bool force) { ... }
+```
+
+If you only intended to remove the one with the parameter, the XPath needs to be specific to that overload:
+
+```
+<remove-node path="/api/package[@name='com.example']/class[@name='MyClass']/method[@name='doSomething' and count(parameter)=1]" />
+```
+
+Some handy XPath tutorials:
+- https://www.tutorialspoint.com/xpath/index.htm
+- https://developer.mozilla.org/en-US/docs/Web/XPath/Functions
+
 #### Missing Types / Obfuscated Types
 
 Typically we will see characteristics of obfuscated types in our respective `.jar/.aar` libraries and we must unobfuscate them for the Bindings Generator to generate the respective C# types.
