@@ -1,4 +1,4 @@
-When the bindings process sees something in the Java API that looks like an "event", it creates a C# `event` so that it feels more familiar for .NET users.  It also needs to create an "Implementor" class to bridge the Java "Listener" class to the C# event.
+When the bindings process sees something in the Java API that looks like an "event", it creates a C# `event` so that it feels more familiar for .NET users.  It also needs to create an internal "Implementor" class to bridge the Java "Listener" class to the C# event.
 
 For example:
 
