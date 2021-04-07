@@ -72,7 +72,7 @@ In order to fix this, we can use metadata to rename either of the duplicate meth
 <attr path="/api/package[@name='com.example']/interface[@name='PropertyChangeListener']/method[@name='onPropertyChange' and count(parameter)=2]" name="managedName">OnPropertyChange2</attr>
 ```
 
-Note your XPath `path` will need to be more specific than just the method name, or else you will rename both of the methods which will not fix the issue.
+Note your XPath `path` will need to be more specific than just the method name, or else you will rename both of the methods, which will not fix the issue.
 
 Now the methods will be generated as `OnPropertyChange` and `OnPropertyChange2`, which fixes the duplication:
 
