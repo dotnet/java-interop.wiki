@@ -55,7 +55,7 @@ public class MyClass : Java.Lang.Object, ICloneable
 }
 ```
 
-Note: Sometimes you need the opposite: the method is generated as `virtual` when it should be `override`. Using the value of `override` will fix this case:
+**Note:** Sometimes you need the opposite: the method is generated as `virtual` when it should be `override`. Using the value of `override` will fix this case:
 
 ```
 <attr path="/api/package[@name='com.example']/class[@name='MyClass']/method[@name='Clone']" name="managedOverride">override</attr>
