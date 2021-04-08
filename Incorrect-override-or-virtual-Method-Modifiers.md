@@ -38,7 +38,7 @@ Error CS0115: 'MyClass.Clone()': no suitable method found to override
 Beginning in Visual Studio 16.9 (VSMac 8.9), the metadata attribute `managedOverride` has been added, allowing one to explicitly tell the bindings process if a method needs to be `virtual` or `override`.
 
 ```
-<attr path="/api/package[@name='com.example']/class[@name='MyClass']/method[@name='Clone']" name="managedOverride">virtual</attr>
+<attr path="/api/package[@name='com.example']/class[@name='MyClass']/method[@name='clone']" name="managedOverride">virtual</attr>
 ```
 
 Now the bindings process knows the method should be `virtual`, which fixes the compilation error:
@@ -58,5 +58,5 @@ public class MyClass : Java.Lang.Object, ICloneable
 **Note:** Sometimes you need the opposite: the method is generated as `virtual` when it should be `override`. Using the value of `override` will fix this case:
 
 ```
-<attr path="/api/package[@name='com.example']/class[@name='MyClass']/method[@name='Clone']" name="managedOverride">override</attr>
+<attr path="/api/package[@name='com.example']/class[@name='MyClass']/method[@name='clone']" name="managedOverride">override</attr>
 ```
