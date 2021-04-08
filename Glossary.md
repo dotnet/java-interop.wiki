@@ -28,7 +28,7 @@ When using a `Build Action` such as `ReferenceJar` or `EmbeddedReferenceJar`, it
 
 C# includes some language features that are very familiar to .NET developers, but do not exist in Java. Also, C# uses different naming conventions than Java.
 
-When designing the bindings process, we made the decision to try to make the resulting bindings "feel" more like a .NET API. This mean some things get renamed or changed to different language constructs. While this has advantages when regularly consuming an API, it has disadvantages when trying to "copy" Java examples.
+When designing the bindings process, we made the decision to try to make the resulting bindings "feel" more like a .NET API. This mean some things get renamed or changed to different language constructs. While this has advantages when regularly consuming an API, it has disadvantages when trying to "copy" Java examples verbatim.
 
 Here are some transformations that are performed:
 
