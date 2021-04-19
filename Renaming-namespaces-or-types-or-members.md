@@ -4,6 +4,7 @@ Some reasons may be:
 - Different desired capitalization (`Androidx` instead of `AndroidX`)
 - Different .NET conventions (package `com.company.json` versus namespace `Company.Json`)
 - Java allows some identifiers that are not valid in C#, like starting with a number (`1Drive`)
+  - This can cause a compilation error like: `Error CS1001: Identifier expected`
 
 These names can be changed using the `managedName` attribute of metadata:
 
