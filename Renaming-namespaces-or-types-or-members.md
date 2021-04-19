@@ -22,7 +22,7 @@ These names can be changed using the `managedName` attribute of metadata:
 <attr path="/api/package[@name='com.example']/class[@name='MyClass']/method[@name='2Object']" name="managedName">ToObject</attr>
 
 <!-- Parameter-->
-<attr path="/api/package[@name='com.example']/class[@name='MyClass']/method[@name='getItem']/parameter[@name='p0']" name="managedName">value</attr>
+<attr path="/api/package[@name='com.example']/class[@name='MyClass']/method[@name='getItem']/parameter[@name='p0']" name="managedName">index</attr>
 ```
 
 Note that the exact value you provide will be used (including capitalization), the normal fixups will not be performed on the `managedName`.
