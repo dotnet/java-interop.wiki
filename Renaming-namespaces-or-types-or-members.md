@@ -27,4 +27,4 @@ These names can be changed using the `managedName` attribute of metadata:
 
 Note that the exact value you provide will be used (including capitalization), the normal fixups will not be performed on the `managedName`.
 
-For example, when changing the interface above, you will have to add the `I` prefix yourself if using `managedName`.
+For example, when changing the interface above, you will need to add the `I` prefix yourself if using `managedName`.
