@@ -11,6 +11,7 @@
 
 ## Common Binding Issues:
 - [Missing Types or Members](https://github.com/xamarin/java.interop/wiki/Missing-Types-or-Members) - Expected Java types or members are missing from the managed bindings.
+- [Renaming namespaces/types/members/parameters](https://github.com/xamarin/java.interop/wiki/Renaming-namespaces-or-types-or-members) - Name changes are desired, for style reasons or due to a `CS1001` compilation error.
 - [Covariant Return Types - Class](https://github.com/xamarin/java.interop/wiki/Covariant-Return-Types-(Class)) - These generally manifest as a `CS0534` compilation error.
 - [Covariant Return Types - Interface](https://github.com/xamarin/java.interop/wiki/Covariant-Return-Types-(Interface)) - These generally manifest as a `CS0738` compilation error.
 - [Duplicate Events](https://github.com/xamarin/java.interop/wiki/Duplicate-Events) - These generally manifest as a `CS0102` compilation error where the referenced member is a C# `event`.
