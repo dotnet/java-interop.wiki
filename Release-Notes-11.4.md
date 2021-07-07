@@ -4,6 +4,8 @@
 
 #### Bindings projects
 
+- [Java.Interop GitHub PR 851](https://github.com/xamarin/java.interop/pull/851): [generator] Prepend 'JavadocImport-Error' so MSBuild doesn't pick it up as an actual error.
+- [Java.Interop GitHub PR 845](https://github.com/xamarin/java.interop/pull/845): [generator] Gracefully handle BindingGeneratorException.
 - [Java.Interop GitHub PR 838](https://github.com/xamarin/java.interop/pull/838): [generator] Ensure "global::" is prepended to generic return casts.
 - [Java.Interop GitHub PR 836](https://github.com/xamarin/java.interop/pull/836): [generator] Handle multiple @return javadoc values
 - [Java.Interop GitHub PR 834](https://github.com/xamarin/java.interop/pull/834): [generator] Fix NRE from return type not getting set for abstract methods with generics.
