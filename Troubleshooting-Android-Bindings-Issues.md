@@ -1,6 +1,7 @@
 ## Official Android Bindings Library Documentation:
 - [Binding a Java Library](https://docs.microsoft.com/en-us/xamarin/android/platform/binding-java-library)
 - [Customizing Bindings](https://docs.microsoft.com/en-us/xamarin/android/platform/binding-java-library/customizing-bindings)
+- [Java Bindings Metadata](https://docs.microsoft.com/en-us/xamarin/android/platform/binding-java-library/customizing-bindings/java-bindings-metadata)
 - [Troubleshooting Bindings](https://docs.microsoft.com/en-us/xamarin/android/platform/binding-java-library/troubleshooting-bindings)
 
 ## Getting Started
