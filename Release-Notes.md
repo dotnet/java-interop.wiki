@@ -11,6 +11,7 @@ Final release notes are provided when Java.Interop is released with
 - [11.3](Release-Notes-11.3)
 - [11.4](Release-Notes-11.4)
 - [NET6](Release-Notes-NET6)
+- [NET7](Release-Notes-NET7)
 <!-- End: Release Notes Links -->
 
 ### Release Notes Generation
