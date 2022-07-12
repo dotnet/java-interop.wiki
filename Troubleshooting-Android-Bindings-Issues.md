@@ -20,3 +20,7 @@
 - [Duplicate EventArgs Classes](https://github.com/xamarin/java.interop/wiki/Duplicate-EventArgs-Classes) - These generally manifest as `CS0111` or `CS0112` compilation errors referencing `EventArgs`.
 - [Duplicate Event Handlers](https://github.com/xamarin/java.interop/wiki/Duplicate-Event-Handlers) - These generally manifest as a `CS0102` compilation error where the referenced member ends in `Handler`.
 - [Incorrect `override`\\`virtual` Method Modifiers](https://github.com/xamarin/java.interop/wiki/Incorrect-override-or-virtual-Method-Modifiers) - These generally manifest as a `CS0115` compilation error.
+
+## Binding Warnings
+
+- [Warning BG8403 - Type Name Matches Namespace Name](https://github.com/xamarin/java.interop/wiki/Warning-BG8403---Type-Name-Matches-Namespace-Name)
