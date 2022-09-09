@@ -23,7 +23,6 @@
 
 ## Binding Warnings
 
-> **Note**
-> This is a note
+> **Note**: Modern development best practices suggest projects should use "warnings as errors" features to ensure that all warnings are rectified. Android bindings projects generally do not play nice with this practice. The tooling will report any Java API that it struggles with as a warning for visibility. In these cases, the API is removed from the binding to ensure the binding compiles and works. The warnings do not affect the correctness of the resulting binding. Unless the removed API is something you need to access from C# it is recommended to ignore the warnings.
 
 - [Warning BG8403](https://github.com/xamarin/java.interop/wiki/Warning-BG8403---Type-Name-Matches-Namespace-Name) - Type name matches namespace name
