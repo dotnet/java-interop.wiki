@@ -23,4 +23,7 @@
 
 ## Binding Warnings
 
+> **Note**
+> This is a note
+
 - [Warning BG8403](https://github.com/xamarin/java.interop/wiki/Warning-BG8403---Type-Name-Matches-Namespace-Name) - Type name matches namespace name
