@@ -23,7 +23,7 @@ can be applied to all matching packages:
 
 ## Specification
 
-These replacements will **_only_** be run for `<package>` elements that do not specify a `metadata` `@managedName` attribute.  If `@managedName` is used, you are opting to provide the exact desired name, we will not process it further.
+These replacements will **_only_** be run for `<package>` elements that do not specify a `metadata` `@managedName` attribute.  If `@managedName` is used, you are opting to provide the exact desired name, it will not be processed further.
 
 Unlike unused metadata, these replacement will not raise a warning if they are unused.
 
