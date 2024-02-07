@@ -5,6 +5,8 @@ Some reasons may be:
 - Different .NET conventions (package `com.company.json` versus namespace `Company.Json`)
 - Java allows some identifiers that are not valid in C#, like starting with a number (`1Drive`)
   - This can cause a compilation error like: `Error CS1001: Identifier expected`
+- A collision between field/method/nested type names, like having a `class` that contains a field and a nested type with the same name
+  - This can cause a compilation error like: `Error CS0102: The type 'MyClass' already contains a definition for 'ErrorCode'`
 
 These names can be changed using the `managedName` attribute of metadata:
 
@@ -17,6 +19,9 @@ These names can be changed using the `managedName` attribute of metadata:
 
 <!-- Interface-->
 <attr path="/api/package[@name='com.example']/interface[@name='4SquareListener']" name="managedName">IFourSquareListener</attr>
+
+<!-- Field-->
+<attr path="/api/package[@name='com.example']/class[@name='MyClass']/field[@name='errorCode']" name="managedName">ErrorCodeField</attr>
 
 <!-- Method-->
 <attr path="/api/package[@name='com.example']/class[@name='MyClass']/method[@name='2Object']" name="managedName">ToObject</attr>
