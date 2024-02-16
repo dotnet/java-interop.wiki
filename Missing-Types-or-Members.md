@@ -75,10 +75,12 @@ The second step is called "ApiXmlAdjuster". This step is the culprit if:
 - `api.xml.class-parse` contains the desired API
 - `api.xml` does not contain the desired API
 
+This step generates a `java-resolution-report.log` in `obj\Debug\netX.0-androidXX.0`, which will list the types/members that were removed and the reason.
+
 ### Possible Issues
 
 - This generally means the API requires a Java type that could not be found, so the API was omitted.
-  - Example diagnostic message: `Error while processing type 'com.example.MyClass': Type 'androidx.fragment.app.FragmentActivity' was not found.`
+  - Example log message: `The class '[Class] com.example.MyClass' was removed because the Java base type 'androidx.fragment.app.FragmentActivity' could not be found.`
   - Fix: You will need to ensure the Java type is available. 
     - If the needed Java library has a NuGet binding, like [Xamarin.AndroidX.Fragment](https://www.nuget.org/packages/Xamarin.AndroidX.Fragment), add a NuGet reference to the needed library.
     - If the library does not have a public binding, you may need to bind the library in its own project first, and then add a project reference to that project to get the needed types.
@@ -88,9 +90,9 @@ Note that there may be a chain of errors that result in the API you are interest
 
 For example:
 ```
-Error while processing type 'com.example.MyBaseFragmentActivity': Type 'androidx.fragment.app.FragmentActivity' was not found.
-Error while processing type 'com.example.MyBaseActivity': Type 'com.example.MyBaseFragmentActivity' was not found.
-Error while processing type 'com.example.MyActivityClass': Type 'com.example.MyBaseActivity' was not found.
+The class '[Class] com.example.MyActivityClass' was removed because the Java base type 'com.example.MyBaseActivity' could not be found.
+The class '[Class] com.example.MyBaseActivity' was removed because the Java base type 'com.example.MyBaseFragmentActivity' could not be found.
+The class '[Class] com.example.MyBaseFragmentActivity' was removed because the Java base type 'androidx.fragment.app.FragmentActivity' could not be found.
 ```
 
 In this scenario, `MyActivityClass` is missing because `MyBaseActivity` is missing, which is missing because `MyBaseFragmentActivity` is missing, which is missing because `FragmentActivity` is missing. Adding a reference to `Xamarin.AndroidX.Fragment` should fix the root issue, which should fix the entire chain.
